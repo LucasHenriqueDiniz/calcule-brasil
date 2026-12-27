@@ -44,7 +44,7 @@ const HAZARD_GRADES: { value: HazardGrade; label: string }[] = [
   { value: "minimum", label: "Insalubridade mínima, 10%" },
   { value: "medium", label: "Insalubridade média, 20%" },
   { value: "maximum", label: "Insalubridade máxima, 40%" },
-  { value: "danger", label: "Periculosidade, 30% do salário" },
+  { value: "danger", label: "Periculosidade, 30%" },
 ];
 
 const HAZARD_HINT = "A porcentagem é do salário mínimo, não do seu salário.";
@@ -54,7 +54,7 @@ const HAZARD_HINTS: Record<HazardGrade, string> = {
   minimum: HAZARD_HINT,
   medium: HAZARD_HINT,
   maximum: HAZARD_HINT,
-  danger: "Sobre o salário do contrato, sem gratificações nem outros adicionais.",
+  danger: "A porcentagem é do salário do contrato, sem gratificações nem outros adicionais.",
 };
 
 const SHIFT_TURNS = [
