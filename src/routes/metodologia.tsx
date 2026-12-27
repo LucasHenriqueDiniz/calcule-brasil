@@ -252,18 +252,27 @@ function MetodologiaPage() {
           vale-refeição não sai do salário nem é tributado.
         </p>
         <p>
-          Hora extra, adicional noturno e insalubridade somam ao salário antes do INSS e do imposto.
-          A hora é o salário dividido por 210 na semana de 42 horas, em vigor desde 16 de dezembro
-          de 2026 (Decreto 13.173/2026, art. 5º). A insalubridade é somada ao salário antes dessa
-          divisão: na hora extra, pela OJ 47 da SDI-1 do TST; no adicional noturno, porque ela conta
-          como salário para todos os efeitos (TST, Súmula 139).
+          Hora extra, adicional noturno e insalubridade ou periculosidade somam ao salário antes do
+          INSS e do imposto. A hora é o salário dividido por 210 na semana de 42 horas, em vigor
+          desde 16 de dezembro de 2026 (Decreto 13.173/2026, art. 5º). A insalubridade é somada ao
+          salário antes dessa divisão: na hora extra, pela OJ 47 da SDI-1 do TST; no adicional
+          noturno, porque ela conta como salário para todos os efeitos (TST, Súmula 139).
+        </p>
+        <p>
+          A periculosidade é de 30% do salário do contrato, sem os outros adicionais (CLT, art. 193,
+          § 1º; TST, Súmula 191, I). Ela também entra na hora extra (TST, Súmula 132, I) e na hora
+          noturna (TST, OJ 259 da SDI-1). Não soma com a insalubridade: o empregado escolhe uma das
+          duas (CLT, art. 193, § 2º).
         </p>
         <p>
           O reflexo no descanso semanal é de um sexto do que renderam a hora extra, o domingo ou
           feriado trabalhado e o adicional noturno, quando são frequentes. Os dois dias de descanso
           da lei nova valem, juntos, o que valia um, então a fração não dobrou (Portaria MTE
-          2.041/2026, art. 11, §§ 1º e 7º). Na escala 12x36, o salário do mês já cobre o descanso e
-          os feriados da escala (CLT, art. 59-A).
+          2.041/2026, art. 11, §§ 1º e 7º). A insalubridade e a periculosidade não geram esse
+          reflexo: pagas por mês, já cobrem o descanso. Para a insalubridade, é o que diz a OJ 103
+          da SDI-1 do TST, e o tribunal aplica a mesma regra à periculosidade (Ag-AIRR
+          0000888-05.2023.5.22.0105, 8ª Turma, setembro de 2026). Na escala 12x36, o salário do mês
+          já cobre o descanso e os feriados da escala (CLT, art. 59-A).
         </p>
       </DocumentSection>
 

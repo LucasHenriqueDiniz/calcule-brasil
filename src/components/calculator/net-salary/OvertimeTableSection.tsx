@@ -144,7 +144,7 @@ export function OvertimeTableSection({
         </>
       ) : null}
 
-      <h3>Adicional noturno, insalubridade e 12x36</h3>
+      <h3>Adicional noturno, insalubridade, periculosidade e 12x36</h3>
       <ul>
         <li>
           <strong>Noturno:</strong> pelo menos {MIN_NIGHT_PREMIUM}% sobre a hora, das 22h às 5h. A
@@ -154,6 +154,12 @@ export function OvertimeTableSection({
           <strong>Insalubridade:</strong> 10%, 20% ou 40% do salário mínimo, conforme o grau (CLT,
           art. 192). Ela aumenta o valor da hora extra e da hora noturna (TST, OJ 47 da SDI-1 e
           Súmula 139).
+        </li>
+        <li>
+          <strong>Periculosidade:</strong> 30% do salário, sem os outros adicionais (CLT, art. 193,
+          § 1º; TST, Súmula 191). Também aumenta o valor da hora extra e da hora noturna (TST,
+          Súmula 132 e OJ 259 da SDI-1). Quem tem direito a ela e à insalubridade escolhe uma das
+          duas.
         </li>
         <li>
           <strong>Descanso semanal:</strong> hora extra, domingo ou feriado trabalhado e trabalho
@@ -207,9 +213,10 @@ export function OvertimeTableSection({
 
       <h3>O que fica de fora</h3>
       <p>
-        Periculosidade, hora extra feita entre 22h e 5h, trabalho rural e turno de revezamento têm
-        regras próprias, que esta calculadora não faz. Se a convenção coletiva da sua categoria paga
-        mais do que a lei, vale a convenção.
+        Hora extra feita entre 22h e 5h, trabalho rural e turno de revezamento têm regras próprias,
+        que esta calculadora não faz. A periculosidade do eletricitário com contrato anterior à Lei
+        12.740/2012 também: ela é sobre tudo o que é salário, e não só sobre o básico. Se a
+        convenção coletiva da sua categoria paga mais do que a lei, vale a convenção.
       </p>
     </Band>
   );

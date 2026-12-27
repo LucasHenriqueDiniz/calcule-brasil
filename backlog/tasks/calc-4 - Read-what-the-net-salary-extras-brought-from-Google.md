@@ -5,6 +5,7 @@ status: To Do
 assignee:
   - '@lucas'
 created_date: '2026-12-24T19:43:26Z'
+updated_date: '2026-12-27T10:26:10Z'
 due_date: '2027-03-31'
 labels:
   - search-console
@@ -27,3 +28,9 @@ Overtime, night work, hazard pay and 12x36 went live inside /calculadora-salario
 - [ ] #1 The page's numbers for the 28 days are compared with the bar
 - [ ] #2 D11 says keep or stop, with the date of the read
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-27: danger pay (periculosidade) joined hazard pay in the same field (#92), inside the reading window. Title, description, address and lastmod of the page did not move. See D11.
+<!-- SECTION:NOTES:END -->

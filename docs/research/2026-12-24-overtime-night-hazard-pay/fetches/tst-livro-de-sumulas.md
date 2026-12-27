@@ -14,9 +14,12 @@ kind: primary
 | entry | text | status in the book |
 |---|---|---|
 | Súmula 60, I | "O adicional noturno, pago com habitualidade, integra o salário do empregado para todos os efeitos." | in force |
+| Súmula 132, I | "O adicional de periculosidade, pago em caráter permanente, integra o cálculo de indenização e de horas extras" | in force, read 2026-12-27 |
 | Súmula 139 | "Enquanto percebido, o adicional de insalubridade integra a remuneração para todos os efeitos legais." | in force |
 | Súmula 146 | "O trabalho prestado em domingos e feriados, não compensado, deve ser pago em dobro, sem prejuízo da remuneração relativa ao repouso semanal." | in force |
 | Súmula 172 | "Computam-se no cálculo do repouso remunerado as horas extras habitualmente prestadas." | reaffirmed, IRR 256 |
+| Súmula 191, I | "O adicional de periculosidade incide apenas sobre o salário básico e não sobre este acrescido de outros adicionais." | in force, read 2026-12-27 |
+| Súmula 191, II and III | for an electricity worker hired under Lei 7.369/1985, before Lei 12.740/2012, the base is all the salary-like pay | in force, read 2026-12-27 |
 | Súmula 228 | hazard pay on the base salary | cancelled |
 | Súmula 264 | overtime is "composta do valor da hora normal, integrado por parcelas de natureza salarial" | reaffirmed, IRR 280 |
 | Súmula 431 | 40 hours a week: divisor 200 | reaffirmed, IRR 260 |
@@ -24,4 +27,5 @@ kind: primary
 | OJ 47, SDI-1 | "A base de cálculo da hora extra é o resultado da soma do salário contratual mais o adicional de insalubridade." | in force |
 | OJ 97, SDI-1 | the night premium is part of the base of overtime worked at night | reaffirmed, IRR 288 |
 | OJ 103, SDI-1 | "O adicional de insalubridade já remunera os dias de repouso semanal e feriados." | in force |
+| OJ 259, SDI-1 | "O adicional de periculosidade deve compor a base de cálculo do adicional noturno, já que também neste horário o trabalhador permanece sob as condições de risco." | in force, read 2026-12-27 |
 | OJ 388, SDI-1 | 12x36 through the whole night earns the premium after 5h | in the book, but older than art. 59-A of the CLT |

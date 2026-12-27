@@ -115,6 +115,58 @@ describe("calculateExtraPay — hazard pay (2026)", () => {
   });
 });
 
+describe("calculateExtraPay — danger pay", () => {
+  it.each([
+    // 30% of the salary, whatever the minimum wage (CLT, art. 193, § 1º).
+    [2000, 600],
+    [3000, 900],
+    [9000, 2700],
+  ])("pays 30%% of a salary of R$ %d", (salary, expected) => {
+    const result = calculateExtraPay(salary, extra({ hazardGrade: "danger" }));
+    expect(result.hazardPay).toBe(expected);
+    // It already covers the weekly rest, as hazard pay does.
+    expect(result.weeklyRestPay).toBe(0);
+    expect(result.total).toBe(expected);
+  });
+
+  it("raises the hour that overtime is paid on, and earns no weekly rest itself", () => {
+    // (R$ 3.000 + R$ 900) ÷ 210 = 18,571429 (TST, Súmula 132, I). × 1,5 × 10 h = 278,57.
+    // Rest: 278,571429 ÷ 6 = 46,43. Total: 900 + 278,57 + 46,43 = 1.225,00.
+    const result = calculateExtraPay(3000, extra({ hazardGrade: "danger", overtimeHours: 10 }));
+    expect(result.baseHour).toBeCloseTo(18.571429, 6);
+    expect(result.overtimePay).toBe(278.57);
+    expect(result.weeklyRestPay).toBe(46.43);
+    expect(result.total).toBe(1225);
+  });
+
+  it("raises the hour that night work is paid on", () => {
+    // 35 h by the clock count as 40 (TST, OJ 259 of the SDI-1). 18,571429 × 20% × 40 = 148,57.
+    // Rest: 148,571429 ÷ 6 = 24,76. Total: 900 + 148,57 + 24,76 = 1.073,33.
+    const result = calculateExtraPay(3000, extra({ hazardGrade: "danger", nightHours: 35 }));
+    expect(result.nightPay).toBe(148.57);
+    expect(result.weeklyRestPay).toBe(24.76);
+    expect(result.total).toBe(1073.33);
+  });
+
+  it("is worked out on the salary alone, not on the overtime and the night pay", () => {
+    const result = calculateExtraPay(
+      3000,
+      extra({ hazardGrade: "danger", overtimeHours: 20, doubleHours: 8, nightHours: 35 }),
+    );
+    expect(result.hazardPay).toBe(900);
+  });
+
+  it("gives a night guard on 12x36 the premium on the raised hour", () => {
+    // 15 shifts × 8 h = 120 h. 18,571429 × 20% × 120 = 445,71. No weekly rest (CLT, art. 59-A).
+    const result = calculateExtraPay(
+      3000,
+      extra({ hazardGrade: "danger", schedule: "12x36", isNightShift: true }),
+    );
+    expect(result.nightPay).toBe(445.71);
+    expect(result.total).toBe(1345.71);
+  });
+});
+
 describe("calculateExtraPay — 12x36", () => {
   it("counts eight night hours per night shift, and no weekly rest", () => {
     // 15 shifts × 8 h × R$ 15,00 × 20% = R$ 360,00 (CLT, art. 59-A, parágrafo único).
@@ -188,6 +240,20 @@ describe("calculateNetSalary — with extra pay (2026)", () => {
     expect(result.estimatedIrpfWithheld).toBe(0);
     expect(result.monthlyNetSalary).toBeCloseTo(2971.42, 4);
     expect(result.extraPayNet).toBeCloseTo(220, 4);
+  });
+
+  it("takes INSS from the danger pay of a R$ 3.000 salary", () => {
+    /*
+     * Gross 3.000 + 900 = 3.900. INSS: 121,57 + 115,36 + 997,16 × 12% (119,6592, cut to 119,65)
+     * = 356,58. IR: base 3.900 − 607,20 = 3.292,80 → 99,76, all of it taken by the reduction.
+     * Net 3.543,42. The salary alone leaves 2.751,42, so the R$ 900,00 become 792,00.
+     */
+    const result = net(3000, { hazardGrade: "danger" });
+    expect(result.monthlyGrossPay).toBe(3900);
+    expect(result.inssWithheld).toBeCloseTo(356.58, 4);
+    expect(result.estimatedIrpfWithheld).toBe(0);
+    expect(result.monthlyNetSalary).toBeCloseTo(3543.42, 4);
+    expect(result.extraPayNet).toBeCloseTo(792, 4);
   });
 
   it("gives a night nurse on 12x36 with medium hazard pay their net", () => {

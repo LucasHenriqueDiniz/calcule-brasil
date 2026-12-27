@@ -43,9 +43,11 @@ export function extraPayRows(
   result: ExtraPayResult,
   { minimumWage }: PayrollValues,
 ): TapeRow[] {
+  const isDangerPay = input.hazardGrade === "danger";
+  const hazardLabel = isDangerPay ? "Periculosidade" : "Insalubridade";
   const divided =
     result.hazardPay > 0
-      ? `(${formatBRL(monthlyGrossSalary)} + insalubridade)`
+      ? `(${formatBRL(monthlyGrossSalary)} + ${hazardLabel.toLowerCase()})`
       : formatBRL(monthlyGrossSalary);
   const hour = `Hora normal: ${formatBRL(result.baseHour)}, que é ${divided} ÷ ${result.divisor}.`;
   const clockNightHours = isShiftSchedule(input.schedule)
@@ -54,10 +56,10 @@ export function extraPayRows(
 
   const rows: (TapeRow & { amount: number })[] = [
     {
-      label: "Insalubridade",
+      label: hazardLabel,
       amount: result.hazardPay,
       value: `+ ${formatBRL(result.hazardPay)}`,
-      subtext: `${formatTyped(HAZARD_RATES[input.hazardGrade] * 100)}% do salário mínimo de ${formatBRL(minimumWage.amount)}.`,
+      subtext: `${formatTyped(HAZARD_RATES[input.hazardGrade] * 100)}% do ${isDangerPay ? `salário de ${formatBRL(monthlyGrossSalary)}` : `salário mínimo de ${formatBRL(minimumWage.amount)}`}.`,
     },
     {
       label: "Horas extras a 50%",

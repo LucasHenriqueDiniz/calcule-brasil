@@ -1,7 +1,7 @@
 /**
  * What an employee earns in the month on top of the contract salary: overtime,
- * work on a Sunday or holiday, the night premium, hazard pay (insalubridade) and
- * the weekly rest, which all of them but hazard pay raise.
+ * work on a Sunday or holiday, the night premium, hazard pay (insalubridade) or
+ * danger pay (periculosidade), and the weekly rest, which all but those two raise.
  *
  * The hour is worth the salary divided by a number that follows the week. The
  * week went from 44 to 42 hours on 2026-12-16 and goes to 40 on 2027-12-16
@@ -67,14 +67,22 @@ export function usualScheduleIn(paymentYear: number, schedule: WorkSchedule): Wo
   return UNTIL_EC_141.find(([now]) => now === schedule)?.[1] ?? schedule;
 }
 
-export type HazardGrade = "none" | "minimum" | "medium" | "maximum";
+/**
+ * The three grades of hazard pay, or danger pay. One value and not two, because the employee has
+ * to choose between them (CLT, art. 193, § 2º).
+ */
+export type HazardGrade = "none" | "minimum" | "medium" | "maximum" | "danger";
 
-/** CLT, art. 192: shares of the minimum wage, not of the salary. */
+/**
+ * The grades are shares of the minimum wage (CLT, art. 192). Danger pay is a share of the salary,
+ * without the other additions (CLT, art. 193, § 1º; TST, Súmula 191, I).
+ */
 export const HAZARD_RATES: Record<HazardGrade, number> = {
   none: 0,
   minimum: 0.1,
   medium: 0.2,
   maximum: 0.4,
+  danger: 0.3,
 };
 
 /** CLT, art. 73, § 1º: a night hour lasts 52 minutes and 30 seconds, so 7 count as 8. */
@@ -113,8 +121,9 @@ export interface ExtraPayInput {
 
 export interface ExtraPayResult {
   divisor: number;
-  /** The hour that overtime and night work are paid on: salary plus hazard pay. */
+  /** The hour that overtime and night work are paid on: salary plus hazard or danger pay. */
   baseHour: number;
+  /** Danger pay, when that is the `hazardGrade`. */
   hazardPay: number;
   overtimePay: number;
   doublePay: number;
@@ -145,8 +154,10 @@ export function calculateExtraPay(
   const isShiftWork = isShiftSchedule(input.schedule);
   const divisor = HOURLY_DIVISORS[input.schedule];
 
-  const hazardPay = roundToCentavos(minimumWage.amount * HAZARD_RATES[input.hazardGrade]);
-  // TST, OJ 47 of the SDI-1 for overtime, and Súmula 139 for the rest: hazard pay is salary.
+  const hazardBase = input.hazardGrade === "danger" ? salary : minimumWage.amount;
+  const hazardPay = roundToCentavos(hazardBase * HAZARD_RATES[input.hazardGrade]);
+  // Both are part of the hour. TST, for hazard pay: OJ 47 of the SDI-1 (overtime) and Súmula 139
+  // (night). For danger pay: Súmula 132, I (overtime) and OJ 259 of the SDI-1 (night).
   const baseHour = (salary + hazardPay) / divisor;
 
   const overtime = baseHour * 1.5 * atLeastZero(input.overtimeHours);
@@ -160,7 +171,8 @@ export function calculateExtraPay(
   const night = baseHour * (atLeastZero(input.nightPremium) / 100) * countedNightHours;
 
   // The same parágrafo único has the monthly pay of 12x36 cover the rest that its own hours earn,
-  // the night ones among them. Overtime is outside those hours.
+  // the night ones among them. Overtime is outside those hours. Hazard and danger pay stay out in
+  // every schedule: paid by the month, they already cover the rest (TST, OJ 103 of the SDI-1).
   const habitual = overtime + double + (isShiftWork ? 0 : night);
   const weeklyRest = input.isHabitual ? habitual * WEEKLY_REST_SHARE : 0;
 

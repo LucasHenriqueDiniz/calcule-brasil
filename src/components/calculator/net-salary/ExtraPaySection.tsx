@@ -41,10 +41,21 @@ const SCHEDULE_HINTS: Partial<Record<WorkSchedule, string>> = {
 
 const HAZARD_GRADES: { value: HazardGrade; label: string }[] = [
   { value: "none", label: "Não recebo" },
-  { value: "minimum", label: "Grau mínimo, 10%" },
-  { value: "medium", label: "Grau médio, 20%" },
-  { value: "maximum", label: "Grau máximo, 40%" },
+  { value: "minimum", label: "Insalubridade mínima, 10%" },
+  { value: "medium", label: "Insalubridade média, 20%" },
+  { value: "maximum", label: "Insalubridade máxima, 40%" },
+  { value: "danger", label: "Periculosidade, 30%" },
 ];
+
+const HAZARD_HINT = "A porcentagem é do salário mínimo, não do seu salário.";
+
+const HAZARD_HINTS: Record<HazardGrade, string> = {
+  none: "Quem tem direito às duas escolhe uma.",
+  minimum: HAZARD_HINT,
+  medium: HAZARD_HINT,
+  maximum: HAZARD_HINT,
+  danger: "A porcentagem é do salário do contrato, sem gratificações nem outros adicionais.",
+};
 
 const SHIFT_TURNS = [
   { value: "day", label: "De dia" },
@@ -67,7 +78,7 @@ export function ExtraPayKey({ isOpen, onToggle }: { isOpen: boolean; onToggle: (
     >
       {isOpen
         ? "Tirar os adicionais da conta"
-        : "Somar hora extra, noturno, insalubridade ou 12x36"}
+        : "Somar hora extra, noturno, insalubridade, periculosidade ou 12x36"}
       <Icon aria-hidden />
     </button>
   );
@@ -98,11 +109,11 @@ export function ExtraPaySection({ has44HourWeek, input, onChange }: ExtraPaySect
         hint={SCHEDULE_HINTS[input.schedule]}
       />
       <SelectField
-        label="Insalubridade"
+        label="Insalubridade ou periculosidade"
         value={input.hazardGrade}
         options={HAZARD_GRADES}
         onChange={(value) => change({ hazardGrade: value as HazardGrade })}
-        hint="A porcentagem é do salário mínimo, não do seu salário."
+        hint={HAZARD_HINTS[input.hazardGrade]}
       />
       <NumberInput
         label="Horas extras a 50%"
