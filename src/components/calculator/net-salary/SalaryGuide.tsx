@@ -252,7 +252,7 @@ export function SalaryGuide({
             onChange={() => go("pension")}
           />
           <AnswerKey
-            label="Noturno, insalubridade, domingo ou 12x36"
+            label="Noturno, insalubridade, periculosidade, domingo ou 12x36"
             value={hasAllowances ? "Já somados" : "Não somados"}
             onChange={openExtraPay}
           />

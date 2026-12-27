@@ -248,6 +248,10 @@ salary with hazard pay in it.
 4. The rules live in `extra-pay.ts`, and their sources in
    `docs/research/2026-12-24-overtime-night-hazard-pay/research.md`.
 
+**Changed on 2026-12-27, inside the reading window.** Danger pay (periculosidade, 30% of the salary)
+joined hazard pay in the same field (#92), with one more question in the FAQ. The page's title,
+description, address and `lastmod` did not move. The read of 2027-03-31 covers both changes.
+
 **Amends D8.** Its item 4 leaves the net salary page as it is. This is the exception. The head term is
 still not the target: the change aims at the questions about overtime, night shifts and hazard pay.
 

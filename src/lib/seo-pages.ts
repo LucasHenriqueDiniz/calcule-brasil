@@ -112,7 +112,7 @@ export const SEO_PAGES = [
     priority: 0.8,
   })),
   { path: "/sobre", lastmod: "2026-10-19", changefreq: "yearly", priority: 0.5 },
-  { path: "/metodologia", lastmod: "2026-12-26", changefreq: "monthly", priority: 0.7 },
+  { path: "/metodologia", lastmod: "2026-12-27", changefreq: "monthly", priority: 0.7 },
   { path: "/privacidade", lastmod: "2026-08-06", changefreq: "yearly", priority: 0.3 },
   { path: "/termos", lastmod: "2026-06-26", changefreq: "yearly", priority: 0.3 },
   { path: "/contato", lastmod: "2026-09-02", changefreq: "yearly", priority: 0.4 },

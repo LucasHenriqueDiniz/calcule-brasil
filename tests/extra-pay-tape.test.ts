@@ -33,6 +33,26 @@ describe("extraPayRows — what the weekly rest comes from", () => {
   });
 });
 
+describe("extraPayRows — hazard pay or danger pay", () => {
+  const rowsOf = (changes: Partial<ExtraPayInput>) => {
+    const input = { ...EXTRA_PAY_DEFAULTS, overtimeHours: 10, ...changes };
+    const rows = extraPayRows(3000, input, calculateExtraPay(3000, input), VALUES_2026);
+    return rows.map((row) => `${row.label}: ${row.subtext}`.replaceAll("\u00a0", " "));
+  };
+
+  it("names danger pay, and the salary it is worked out on", () => {
+    const [danger, overtime] = rowsOf({ hazardGrade: "danger" });
+    expect(danger).toBe("Periculosidade: 30% do salário de R$ 3.000,00.");
+    expect(overtime).toContain("(R$ 3.000,00 + periculosidade) ÷ 210");
+  });
+
+  it("names hazard pay, and the minimum wage it is worked out on", () => {
+    const [hazard, overtime] = rowsOf({ hazardGrade: "medium" });
+    expect(hazard).toBe("Insalubridade: 20% do salário mínimo de R$ 1.621,00.");
+    expect(overtime).toContain("(R$ 3.000,00 + insalubridade) ÷ 210");
+  });
+});
+
 describe("extraPayWarnings", () => {
   it("warns of a night premium below the law only when there are night hours", () => {
     expect(tape({ nightHours: 70, nightPremium: 2 }).warnings).toEqual([

@@ -109,6 +109,11 @@ const faqFor = (inssYear: number, simplifiedCeiling: number): FAQItem[] => [
       "Sobre o salário mínimo: 10%, 20% ou 40%, conforme o grau (CLT, art. 192). Uma convenção coletiva pode usar uma base maior.",
   },
   {
+    question: "Como calcular a periculosidade? Ela soma com a insalubridade?",
+    answer:
+      "São 30% do seu salário, sem gratificações, prêmios ou outros adicionais: com R$ 3.000, são R$ 900 a mais no bruto (CLT, art. 193, § 1º). As duas não somam: quem tem direito à periculosidade e à insalubridade escolhe uma (§ 2º).",
+  },
+  {
     question: "O resultado da calculadora é garantido?",
     answer:
       "É uma estimativa educativa. Seu IRPF real pode variar conforme dependentes adicionados na declaração, deduções, e outras particularidades. Use como referência.",

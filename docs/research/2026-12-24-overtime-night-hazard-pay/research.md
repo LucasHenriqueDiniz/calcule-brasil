@@ -33,6 +33,11 @@ A shorter contract keeps its own divisor. The page offers 40, 36 and 30 hours, a
 | hazard pay in the hour | added to the salary before dividing | TST, OJ 47 (overtime) and Súmula 139 (night) |
 | weekly rest | one sixth of overtime, Sunday or holiday and night pay, when habitual | Portaria 2.041, art. 11, § 7º; Súmulas 60 and 172 |
 | weekly rest on hazard pay | none: it already covers the rest | TST, OJ 103 |
+| danger pay | 30% of the salary, without bonuses, prizes or profit sharing | CLT, art. 193, § 1º |
+| base of danger pay | the basic salary only, without the other additions | TST, Súmula 191, I |
+| danger pay in the hour | added to the salary before dividing | TST, Súmula 132, I (overtime) and OJ 259 (night) |
+| danger pay and hazard pay | never both: the employee chooses | CLT, art. 193, § 2º |
+| weekly rest on danger pay | none, for who is paid by the month | TST, OJ 103 by analogy; Lei 605/1949, art. 7º, § 2º |
 | 12x36: rest, holidays of the schedule and hours after 5h | nothing extra: the monthly pay covers them | CLT, art. 59-A, parágrafo único |
 | 12x36: overtime outside the schedule | earns the weekly rest, when habitual | TST, Súmula 172; art. 59-A covers only the schedule's own hours |
 | INSS and income tax | on the sum | Lei 8.212/1991, art. 28, I; Lei 7.713/1988, art. 3º |
@@ -55,6 +60,12 @@ A shorter contract keeps its own divisor. The page offers 40, 36 and 30 hours, a
 - **Weekly rest on a Sunday or holiday worked.** The Portaria gives the sixth to habitual overtime "e das
   demais parcelas variáveis", and that pay varies. Courts disagree: some rulings call it paying the rest
   twice. The calculator follows the Portaria, and the visitor can untick it.
+- **Weekly rest on danger pay (settled 2026-12-27).** No súmula or OJ names it, but the rulings do. The
+  8th Panel of the TST, on 2026-09-15, calls it "jurisprudência pacífica" that danger pay does not raise
+  the weekly rest, by analogy with OJ 103. The 5th (2026-08-13) and the 2nd (2021-03-10) say the same:
+  it is worked out on the monthly salary, which already pays for every day. That holds for the salary by
+  the month, the only one this calculator takes. For a worker paid by the hour, a regional court gave
+  the reflex and the TST did not hear the appeal (RR 21900-53.2007.5.15.0001).
 - **One sixth.** With five days of work and two of rest, the old arithmetic (overtime ÷ working days ×
   days of rest) would give two fifths, and some lawyers argue for it. The Portaria settles it the other
   way: the two days are worth, together, what one was (art. 11, caput and § 1º), and the share is one
@@ -74,8 +85,8 @@ A shorter contract keeps its own divisor. The page offers 40, 36 and 30 hours, a
 - Overtime worked at night: OJ 97 puts the premium inside the overtime hour, which takes a field of its
   own.
 - Hours after 5h outside 12x36 (Súmula 60, II), rural workers (25%, other hours) and rotating shifts.
-- Danger pay (periculosidade), 30% of the salary (CLT, art. 193). It was not asked for. Issue
-  #92 has the rules.
+- Danger pay of an electricity worker hired before Lei 12.740/2012: its base is all the salary-like
+  pay, not the basic salary (Súmula 191, II and III).
 
 ## What moves next
 
@@ -92,6 +103,7 @@ A shorter contract keeps its own divisor. The page offers 40, 36 and 30 hours, a
 - `fetches/dou-portarias-mte-2141-2184-2026.md`: primary. What changed in Portaria 2.041 afterwards.
 - `fetches/planalto-clt-59-59a-73-192-193.md`: primary.
 - `fetches/tst-livro-de-sumulas.md`: primary.
+- `fetches/tst-danger-pay-weekly-rest.md`: primary. The rulings on danger pay and the weekly rest.
 - `fetches/planalto-tax-and-transport-bases.md`: primary.
 - STF, on the ruling of 2026-12-15:
   <https://noticias.stf.jus.br/postsnoticias/stf-tem-maioria-para-manter-inicio-da-jornada-5x2-nesta-quarta-feira-16/>.
