@@ -116,11 +116,11 @@ function BlogPost() {
         </li>
         <li>
           <strong>Curso de idiomas</strong>, preparatório para concurso ou vestibular, música e
-          esporte. Para treinar sem pagar, o{" "}
+          esporte. Quem está estudando para uma prova acha questões grátis do ENEM e de concursos no{" "}
           <a href="https://pingoestudos.com/" target="_blank" rel="noopener noreferrer">
             Pingo Estudos
           </a>
-          , do mesmo autor deste site, tem questões do ENEM e de concursos de graça.
+          , do mesmo autor deste site.
         </li>
       </ul>
       <p>
