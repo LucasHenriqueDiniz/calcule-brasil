@@ -80,7 +80,7 @@ export const SEO_PAGES = [
   { path: "/blog/custo-pet-anual", lastmod: "2026-09-12", changefreq: "monthly", priority: 0.8 },
   {
     path: "/blog/deducoes-irpf-esqueca",
-    lastmod: "2026-12-12",
+    lastmod: "2026-12-29",
     changefreq: "monthly",
     priority: 0.8,
   },
